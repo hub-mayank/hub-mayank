@@ -1,0 +1,57 @@
+name: The last character
+on:
+  schedule:
+    # 03:17 UTC plus a retry. The selector owns the 48-hour cadence.
+    - cron: '17 3,4 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: last-character-default-branch
+  cancel-in-progress: false
+
+jobs:
+  rotate:
+    if: >-
+      github.repository == 'hub-mayank/hub-mayank' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      vars.LAST_CHARACTER_START != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Check the approved editions and select the current case
+        env:
+          START: ${{ vars.LAST_CHARACTER_START }}
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s tests
+          python3 -B -m character rotate --start "$START" --apply
+          python3 -B -m character check
+      - name: Commit only a changed README
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- README.md; then
+            echo "No edition change."
+            exit 0
+          fi
+          test "$(git status --porcelain)" = " M README.md"
+          git diff --check -- README.md
+          git add -- README.md
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Rotate The Last Character' -- README.md
+          # Supply credentials for this one non-forced push only.
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w 0)"
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+              push "https://github.com/hub-mayank/hub-mayank.git" "HEAD:refs/heads/$BRANCH"
