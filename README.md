@@ -3,34 +3,34 @@
 <!-- last-character:start -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/return/narrow-dark-ad5226d90173.svg">
-  <source media="(max-width: 600px)" srcset="assets/return/narrow-light-0a573b958fa1.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/return/wide-dark-e936061b6856.svg">
-  <img width="100%" alt="The last character. Final newline in DeHTML #74. Compare A and B below." src="assets/return/wide-light-87c634adfa94.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/quote/narrow-dark-326ba0d6e322.svg">
+  <source media="(max-width: 600px)" srcset="assets/quote/narrow-light-017a19d69e53.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/quote/wide-dark-3e53d11f831e.svg">
+  <img width="100%" alt="The last character. Filler words in Voxam #82. Compare A and B below." src="assets/quote/wide-light-9624bbd5cb4e.svg">
 </picture>
 
-## Two files say “hello”. Are they identical?
+## Which words reach the AI marker?
 
-**A**　`hello`<br>
-**B**　`hello\n`
+**A**　`An index uh like speeds reads.`<br>
+**B**　`An index speeds reads.`
 
 <details>
 <summary>Read the fix</summary>
 
-Only B ends with a line feed. I changed the diff viewer to flag that last byte on screen and in the download. The matching line stays in place.
+A is the stored answer. I removed “uh like” only from the text sent to the scorer, shown in B. The original transcript stays intact.
 
 </details>
 
 <details>
 <summary>What else did I check?</summary>
 
-A second line feed creates a blank line. The test keeps that line in the diff.
+The filter leaves “I like hash tables because lookups are fast.” alone. Here “like” is a verb. This test uses scripted speech and cannot establish fairness on real recordings.
 
 </details>
 
-**From my work**　[DeHTML #74](https://github.com/Aaqibhafeezkhan/DeHTML/pull/74) · [Test lines](https://github.com/Aaqibhafeezkhan/DeHTML/blob/05070c662ed1c458c3a4ca3cab07519943da165f/src/utils/textTools.diff.test.js#L55-L69) · [LifeLens intake](https://github.com/hub-mayank/LIfeLens/blob/HEAD/frontend/src/ContextIntake.jsx) · [evidlens](https://github.com/hub-mayank/pdf-rag-workbench) · [Portfolio](https://www.mayankrajput.dev/)
+**From my work**　[Voxam #82](https://github.com/hub-mayank/Voxam/pull/82) · [Test lines](https://github.com/hub-mayank/Voxam/blob/26fec5216d2d9a8c41cd227c30fdc08495d12a64/backend/tests/test_scorer.py#L296-L306) · [LifeLens intake](https://github.com/hub-mayank/LIfeLens/blob/HEAD/frontend/src/ContextIntake.jsx) · [evidlens](https://github.com/hub-mayank/pdf-rag-workbench) · [Portfolio](https://www.mayankrajput.dev/)
 
-Another case　[NoCodeComments #69](https://github.com/Aaqibhafeezkhan/NoCodeComments/pull/69) · Import detection
+Another case　[DeHTML #74](https://github.com/Aaqibhafeezkhan/DeHTML/pull/74) · Final newline
 
 <!-- last-character:end -->
 
