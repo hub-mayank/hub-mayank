@@ -3,34 +3,34 @@
 <!-- last-character:start -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/quote/narrow-dark-326ba0d6e322.svg">
-  <source media="(max-width: 600px)" srcset="assets/quote/narrow-light-017a19d69e53.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/quote/wide-dark-3e53d11f831e.svg">
-  <img width="100%" alt="The last character. Filler words in Voxam #82. Compare A and B below." src="assets/quote/wide-light-9624bbd5cb4e.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/semi/narrow-dark-7fa3d737d3bc.svg">
+  <source media="(max-width: 600px)" srcset="assets/semi/narrow-light-6645942c18bc.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/semi/wide-dark-37c0318e6ea0.svg">
+  <img width="100%" alt="The last character. Comment boundary in 8f4e #1644. Compare A and B below." src="assets/semi/wide-light-449d5d177152.svg">
 </picture>
 
-## Which words reach the AI marker?
+## Should one space change the editor menu?
 
-**A**　`An index uh like speeds reads.`<br>
-**B**　`An index speeds reads.`
+**A**　`#skipExecution ; comment`<br>
+**B**　`#skipExecution; comment`
 
 <details>
 <summary>Read the fix</summary>
 
-A is the stored answer. I removed “uh like” only from the text sent to the scorer, shown in B. The original transcript stays intact.
+Both lines mean the module is already skipped. I used the tokenizer’s comment boundary so the editor offers Unskip even when the semicolon touches the directive.
 
 </details>
 
 <details>
 <summary>What else did I check?</summary>
 
-The filter leaves “I like hash tables because lookups are fast.” alone. Here “like” is a verb. This test uses scripted speech and cannot establish fairness on real recordings.
+I checked both module and group menus. Unskip must remove the existing directive.
 
 </details>
 
-**From my work**　[Voxam #82](https://github.com/hub-mayank/Voxam/pull/82) · [Test lines](https://github.com/hub-mayank/Voxam/blob/26fec5216d2d9a8c41cd227c30fdc08495d12a64/backend/tests/test_scorer.py#L296-L306) · [LifeLens intake](https://github.com/hub-mayank/LIfeLens/blob/HEAD/frontend/src/ContextIntake.jsx) · [evidlens](https://github.com/hub-mayank/pdf-rag-workbench) · [Portfolio](https://www.mayankrajput.dev/)
+**From my work**　[8f4e #1644](https://github.com/8f4e/8f4e/pull/1644) · [Test lines](https://github.com/8f4e/8f4e/blob/544afa32d210e676425542cb6febe30686f2ebc0/compiler/packages/sub-program/packages/tokenizer/src/syntax/isSkipExecutionDirective.test.ts#L12-L15) · [LifeLens intake](https://github.com/hub-mayank/LIfeLens/blob/HEAD/frontend/src/ContextIntake.jsx) · [evidlens](https://github.com/hub-mayank/pdf-rag-workbench) · [Portfolio](https://www.mayankrajput.dev/)
 
-Another case　[DeHTML #74](https://github.com/Aaqibhafeezkhan/DeHTML/pull/74) · Final newline
+Another case　[Voxam #82](https://github.com/hub-mayank/Voxam/pull/82) · Filler words
 
 <!-- last-character:end -->
 
