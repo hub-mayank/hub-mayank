@@ -3,34 +3,34 @@
 <!-- last-character:start -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/apostrophe/narrow-dark-7ff7ea96e56f.svg">
-  <source media="(max-width: 600px)" srcset="assets/apostrophe/narrow-light-171ac48faa40.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/apostrophe/wide-dark-f6ea12841622.svg">
-  <img width="100%" alt="The last character. Turkish speech in voxloom #9. Compare A and B below." src="assets/apostrophe/wide-light-1a704b108f0a.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hash/narrow-dark-076499a23f93.svg">
+  <source media="(max-width: 600px)" srcset="assets/hash/narrow-light-2ef8ca4fb12e.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hash/wide-dark-0003b42278c2.svg">
+  <img width="100%" alt="The last character. Hex colors in visual-prompter #44. Compare A and B below." src="assets/hash/wide-light-85403ed18181.svg">
 </picture>
 
-## How do you read 24’üncü aloud?
+## Which color deserves a warning?
 
-**A**　`24’üncü`<br>
-**B**　`yirmi dördüncü`
+**A**　`#12aBcF`<br>
+**B**　`#12345`
 
 <details>
 <summary>Read the fix</summary>
 
-I changed Turkish number expansion to join the suffix to the spoken number. Before this vowel, the final t of dört becomes d.
+B is one digit short. I added warnings for malformed hex values while keeping the user’s original text in the rendered result.
 
 </details>
 
 <details>
 <summary>What else did I check?</summary>
 
-The identifier “A4'te” stays unchanged. The number rule should leave identifiers alone.
+The mixed case in A is valid. The word “blue” also triggers a warning in a hex field, and rendering still completes.
 
 </details>
 
-**From my work**　[voxloom #9](https://github.com/musbabaff/voxloom/pull/9) · [Test lines](https://github.com/musbabaff/voxloom/blob/1e867364af8a7d8a2df47fa4489730e5890eb203/test/normalizer.test.ts#L63-L70) · [LifeLens intake](https://github.com/hub-mayank/LIfeLens/blob/HEAD/frontend/src/ContextIntake.jsx) · [evidlens](https://github.com/hub-mayank/pdf-rag-workbench) · [Portfolio](https://www.mayankrajput.dev/)
+**From my work**　[visual-prompter #44](https://github.com/VefkHQ/visual-prompter/pull/44) · [Test lines](https://github.com/VefkHQ/visual-prompter/blob/15616aaad5e26be67b7d1011e5ebe8a4c7231c64/tests/render.test.ts#L58-L67) · [LifeLens intake](https://github.com/hub-mayank/LIfeLens/blob/HEAD/frontend/src/ContextIntake.jsx) · [evidlens](https://github.com/hub-mayank/pdf-rag-workbench) · [Portfolio](https://www.mayankrajput.dev/)
 
-Another case　[8f4e #1644](https://github.com/8f4e/8f4e/pull/1644) · Comment boundary
+Another case　[voxloom #9](https://github.com/musbabaff/voxloom/pull/9) · Turkish speech
 
 <!-- last-character:end -->
 
