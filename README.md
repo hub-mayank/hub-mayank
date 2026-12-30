@@ -3,34 +3,34 @@
 <!-- last-character:start -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/s/narrow-dark-e1d0aca59037.svg">
-  <source media="(max-width: 600px)" srcset="assets/s/narrow-light-bb556186f90c.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/s/wide-dark-d12850f53eac.svg">
-  <img width="100%" alt="The last character. Singular and plural in webdeck #5. Compare A and B below." src="assets/s/wide-light-a60b2d4af4bc.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/dash/narrow-dark-82f297e10767.svg">
+  <source media="(max-width: 600px)" srcset="assets/dash/narrow-light-34ab7e96c831.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dash/wide-dark-5c6a3ec0d08b.svg">
+  <img width="100%" alt="The last character. Missing folder in pacegate #12. Compare A and B below." src="assets/dash/wide-light-806ad5d5fbba.svg">
 </picture>
 
-## When does the last s disappear?
+## Where does a missing folder point?
 
-**A**　`1 website`<br>
-**B**　`2 websites`
+**A**　`--managed-dir`<br>
+**B**　`--managed-dir "./my settings"`
 
 <details>
-<summary>Read the test</summary>
+<summary>Read the fix</summary>
 
-At one website. I added a browser test for zero, one and two sites, checking both the library count and the result count against the visible cards.
+A must stop before the command can fall back to a system folder. I made the parser require a folder whenever the flag is present. B shows the tested path in shell quotes.
 
 </details>
 
 <details>
 <summary>What else did I check?</summary>
 
-Zero takes the plural. The test also restores the previous browser storage.
+A blank argument or another flag also fails. Omitting the option entirely is allowed.
 
 </details>
 
-**From my work**　[webdeck #5](https://github.com/arthur-devv/webdeck/pull/5) · [Test lines](https://github.com/arthur-devv/webdeck/blob/c35413876c982fdbc2457ab146332afde0cf26bc/tests/library.cjs#L100-L127) · [LifeLens intake](https://github.com/hub-mayank/LIfeLens/blob/HEAD/frontend/src/ContextIntake.jsx) · [evidlens](https://github.com/hub-mayank/pdf-rag-workbench) · [Portfolio](https://www.mayankrajput.dev/)
+**From my work**　[pacegate #12](https://github.com/farisbasha/pacegate/pull/12) · [Test lines](https://github.com/farisbasha/pacegate/blob/18fbe685f07ad012560fd47ff69aa8d71697572e/test/unit/managed-dir.test.js#L5-L17) · [LifeLens intake](https://github.com/hub-mayank/LIfeLens/blob/HEAD/frontend/src/ContextIntake.jsx) · [evidlens](https://github.com/hub-mayank/pdf-rag-workbench) · [Portfolio](https://www.mayankrajput.dev/)
 
-Another case　[visual-prompter #44](https://github.com/VefkHQ/visual-prompter/pull/44) · Hex colors
+Another case　[webdeck #5](https://github.com/arthur-devv/webdeck/pull/5) · Singular and plural
 
 <!-- last-character:end -->
 
