@@ -3,34 +3,34 @@
 <!-- last-character:start -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/dash/narrow-dark-82f297e10767.svg">
-  <source media="(max-width: 600px)" srcset="assets/dash/narrow-light-34ab7e96c831.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dash/wide-dark-5c6a3ec0d08b.svg">
-  <img width="100%" alt="The last character. Missing folder in pacegate #12. Compare A and B below." src="assets/dash/wide-light-806ad5d5fbba.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/star/narrow-dark-a05f59e12e34.svg">
+  <source media="(max-width: 600px)" srcset="assets/star/narrow-light-19dcae813cd0.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/star/wide-dark-044fb1ff527e.svg">
+  <img width="100%" alt="The last character. Import detection in NoCodeComments #69. Compare A and B below." src="assets/star/wide-light-5f5228747415.svg">
 </picture>
 
-## Where does a missing folder point?
+## Does “import” always mean Python?
 
-**A**　`--managed-dir`<br>
-**B**　`--managed-dir "./my settings"`
+**A**　`import * as fs from "node:fs";`<br>
+**B**　`import os.path as path`
 
 <details>
 <summary>Read the fix</summary>
 
-A must stop before the command can fall back to a system folder. I made the parser require a folder whenever the flag is present. B shows the tested path in shell quotes.
+A is a JavaScript namespace import. B is a Python alias. I fixed automatic language detection for ES modules and kept the Python cases working. These are the import lines from the tests.
 
 </details>
 
 <details>
 <summary>What else did I check?</summary>
 
-A blank argument or another flag also fails. Omitting the option entirely is allowed.
+A type annotation after an import still selects TypeScript.
 
 </details>
 
-**From my work**　[pacegate #12](https://github.com/farisbasha/pacegate/pull/12) · [Test lines](https://github.com/farisbasha/pacegate/blob/18fbe685f07ad012560fd47ff69aa8d71697572e/test/unit/managed-dir.test.js#L5-L17) · [LifeLens intake](https://github.com/hub-mayank/LIfeLens/blob/HEAD/frontend/src/ContextIntake.jsx) · [evidlens](https://github.com/hub-mayank/pdf-rag-workbench) · [Portfolio](https://www.mayankrajput.dev/)
+**From my work**　[NoCodeComments #69](https://github.com/Aaqibhafeezkhan/NoCodeComments/pull/69) · [Test lines](https://github.com/Aaqibhafeezkhan/NoCodeComments/blob/bdf5526274a893635ef1b24c66a994e5a3ea84d9/test/language-detection.test.js#L6-L28) · [LifeLens intake](https://github.com/hub-mayank/LIfeLens/blob/HEAD/frontend/src/ContextIntake.jsx) · [evidlens](https://github.com/hub-mayank/pdf-rag-workbench) · [Portfolio](https://www.mayankrajput.dev/)
 
-Another case　[webdeck #5](https://github.com/arthur-devv/webdeck/pull/5) · Singular and plural
+Another case　[pacegate #12](https://github.com/farisbasha/pacegate/pull/12) · Missing folder
 
 <!-- last-character:end -->
 
